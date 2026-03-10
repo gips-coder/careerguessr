@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGuessr ⚽</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="logo-careerguessr.svg" alt="CareerGuessr Logo" class="logo">
+                <h1 class="title">CAREERGUESSR</h1>
+            </div>
+            <p class="subtitle">Guess the player from their career</p>
+        </header>
+
+        <!-- Game Status -->
+        <div class="game-status" id="gameStatus">
+            <div class="status-card">
+                <span class="status-label">Player of the day</span>
+                <span class="status-value" id="dayNumber">#1</span>
+            </div>
+            <div class="status-card">
+                <span class="status-label">Next player in</span>
+                <span class="status-value countdown" id="countdown">--:--:--</span>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div class="game-container" id="gameContainer">
+            
+            <!-- Career Stats Table -->
+            <div class="career-section">
+                <h2 class="section-title">Player's Career</h2>
+                <div class="career-table-wrapper">
+                    <table class="career-table" id="careerTable">
+                        <thead>
+                            <tr>
+                                <th>Season</th>
+                                <th>Club</th>
+                                <th>Matches</th>
+                                <th>Goals</th>
+                            </tr>
+                        </thead>
+                        <tbody id="careerTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Guess Input -->
+            <div class="guess-section" id="guessSection">
+                <label for="guessInput" class="guess-label">Who is this player?</label>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="guessInput" 
+                        class="guess-input" 
+                        placeholder="Enter player's name..."
+                        autocomplete="off"
+                    >
+                    <button id="submitBtn" class="submit-btn">I SHOOT!</button>
+                </div>
+                <p class="hint-text">Type the player's full name or last name</p>
+            </div>
+
+            <!-- Result Section (hidden by default) -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-card" id="resultCard">
+                    <div class="result-icon" id="resultIcon">✓</div>
+                    <h3 class="result-title" id="resultTitle">Panenka!</h3>
+                    <p class="result-message" id="resultMessage">Congratulations, you found the player</p>
+                    <div class="player-reveal">
+                        <div class="player-name">Player Name</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Already Played Message -->
+        <div class="already-played" id="alreadyPlayed" style="display: none;">
+            <div class="already-played-card">
+                <div class="trophy-icon">🏆</div>
+                <h3>You've already played today!</h3>
+                <p id="alreadyPlayedMessage"></p>
+                <p class="next-game">Come back tomorrow for a new challenge!</p>
+                <div class="countdown-large">
+                    <span>Next player in</span>
+                    <div class="countdown-time" id="countdownLarge">--:--:--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>CareerGuessr • Created by GIPS for football fans</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+// Base de données des joueurs
+// Pour le prototype, 10 joueurs célèbres avec leurs carrières
+const PLAYERS_DATA = [
+    {
+        id: 1,
+        name: "Lionel Messi",
+        career: [
+            { year: "2004-2005", club: "FC Barcelona", matches: 9, goals: 1 },
+            { year: "2005-2006", club: "FC Barcelona", matches: 25, goals: 8 },
+            { year: "2006-2007", club: "FC Barcelona", matches: 36, goals: 17 },
+            { year: "2007-2008", club: "FC Barcelona", matches: 40, goals: 16 },
+            { year: "2008-2009", club: "FC Barcelona", matches: 51, goals: 38 },
+            { year: "2009-2010", club: "FC Barcelona", matches: 53, goals: 47 },
+            { year: "2010-2011", club: "FC Barcelona", matches: 55, goals: 53 },
+            { year: "2011-2012", club: "FC Barcelona", matches: 60, goals: 73 },
+            { year: "2012-2013", club: "FC Barcelona", matches: 50, goals: 60 },
+            { year: "2013-2014", club: "FC Barcelona", matches: 46, goals: 41 },
+            { year: "2014-2015", club: "FC Barcelona", matches: 57, goals: 58 },
+            { year: "2015-2016", club: "FC Barcelona", matches: 49, goals: 41 },
+            { year: "2016-2017", club: "FC Barcelona", matches: 52, goals: 54 },
+            { year: "2017-2018", club: "FC Barcelona", matches: 54, goals: 45 },
+            { year: "2018-2019", club: "FC Barcelona", matches: 50, goals: 51 },
+            { year: "2019-2020", club: "FC Barcelona", matches: 44, goals: 31 },
+            { year: "2020-2021", club: "FC Barcelona", matches: 47, goals: 38 },
+            { year: "2021-2022", club: "Paris Saint-Germain", matches: 34, goals: 11 },
+            { year: "2022-2023", club: "Paris Saint-Germain", matches: 41, goals: 21 },
+            { year: "2023-2024", club: "Inter Miami", matches: 38, goals: 25 }
+        ]
+    },
+    {
+        id: 2,
+        name: "Cristiano Ronaldo",
+        career: [
+            { year: "2002-2003", club: "Sporting CP", matches: 31, goals: 5 },
+            { year: "2003-2004", club: "Manchester United", matches: 40, goals: 6 },
+            { year: "2004-2005", club: "Manchester United", matches: 50, goals: 9 },
+            { year: "2005-2006", club: "Manchester United", matches: 47, goals: 12 },
+            { year: "2006-2007", club: "Manchester United", matches: 53, goals: 23 },
+            { year: "2007-2008", club: "Manchester United", matches: 49, goals: 42 },
+            { year: "2008-2009", club: "Manchester United", matches: 53, goals: 26 },
+            { year: "2009-2010", club: "Real Madrid", matches: 35, goals: 33 },
+            { year: "2010-2011", club: "Real Madrid", matches: 54, goals: 53 },
+            { year: "2011-2012", club: "Real Madrid", matches: 55, goals: 60 },
+            { year: "2012-2013", club: "Real Madrid", matches: 55, goals: 55 },
+            { year: "2013-2014", club: "Real Madrid", matches: 47, goals: 51 },
+            { year: "2014-2015", club: "Real Madrid", matches: 54, goals: 61 },
+            { year: "2015-2016", club: "Real Madrid", matches: 48, goals: 51 },
+            { year: "2016-2017", club: "Real Madrid", matches: 46, goals: 42 },
+            { year: "2017-2018", club: "Real Madrid", matches: 44, goals: 44 },
+            { year: "2018-2019", club: "Juventus", matches: 43, goals: 28 },
+            { year: "2019-2020", club: "Juventus", matches: 46, goals: 37 },
+            { year: "2020-2021", club: "Juventus", matches: 44, goals: 36 },
+            { year: "2021-2022", club: "Manchester United", matches: 38, goals: 24 },
+            { year: "2022-2023", club: "Al-Nassr", matches: 19, goals: 14 },
+            { year: "2023-2024", club: "Al-Nassr", matches: 45, goals: 44 }
+        ]
+    },
+    {
+        id: 3,
+        name: "Kylian Mbappé",
+        career: [
+            { year: "2015-2016", club: "AS Monaco", matches: 11, goals: 0 },
+            { year: "2016-2017", club: "AS Monaco", matches: 44, goals: 26 },
+            { year: "2017-2018", club: "Paris Saint-Germain", matches: 44, goals: 21 },
+            { year: "2018-2019", club: "Paris Saint-Germain", matches: 39, goals: 39 },
+            { year: "2019-2020", club: "Paris Saint-Germain", matches: 37, goals: 30 },
+            { year: "2020-2021", club: "Paris Saint-Germain", matches: 47, goals: 42 },
+            { year: "2021-2022", club: "Paris Saint-Germain", matches: 46, goals: 39 },
+            { year: "2022-2023", club: "Paris Saint-Germain", matches: 43, goals: 41 },
+            { year: "2023-2024", club: "Paris Saint-Germain", matches: 48, goals: 44 },
+            { year: "2024-2025", club: "Real Madrid", matches: 25, goals: 15 }
+        ]
+    },
+    {
+        id: 4,
+        name: "Karim Benzema",
+        career: [
+            { year: "2004-2005", club: "Olympique Lyonnais", matches: 3, goals: 0 },
+            { year: "2005-2006", club: "Olympique Lyonnais", matches: 27, goals: 6 },
+            { year: "2006-2007", club: "Olympique Lyonnais", matches: 38, goals: 17 },
+            { year: "2007-2008", club: "Olympique Lyonnais", matches: 39, goals: 31 },
+            { year: "2008-2009", club: "Olympique Lyonnais", matches: 37, goals: 20 },
+            { year: "2009-2010", club: "Real Madrid", matches: 33, goals: 9 },
+            { year: "2010-2011", club: "Real Madrid", matches: 34, goals: 26 },
+            { year: "2011-2012", club: "Real Madrid", matches: 52, goals: 32 },
+            { year: "2012-2013", club: "Real Madrid", matches: 47, goals: 20 },
+            { year: "2013-2014", club: "Real Madrid", matches: 52, goals: 24 },
+            { year: "2014-2015", club: "Real Madrid", matches: 46, goals: 22 },
+            { year: "2015-2016", club: "Real Madrid", matches: 48, goals: 28 },
+            { year: "2016-2017", club: "Real Madrid", matches: 48, goals: 19 },
+            { year: "2017-2018", club: "Real Madrid", matches: 47, goals: 12 },
+            { year: "2018-2019", club: "Real Madrid", matches: 53, goals: 30 },
+            { year: "2019-2020", club: "Real Madrid", matches: 48, goals: 27 },
+            { year: "2020-2021", club: "Real Madrid", matches: 46, goals: 30 },
+            { year: "2021-2022", club: "Real Madrid", matches: 46, goals: 44 },
+            { year: "2022-2023", club: "Real Madrid", matches: 43, goals: 31 },
+            { year: "2023-2024", club: "Al-Ittihad", matches: 42, goals: 35 }
+        ]
+    },
+    {
+        id: 5,
+        name: "Neymar Jr",
+        career: [
+            { year: "2009-2010", club: "Santos", matches: 48, goals: 14 },
+            { year: "2010-2011", club: "Santos", matches: 47, goals: 17 },
+            { year: "2011-2012", club: "Santos", matches: 38, goals: 20 },
+            { year: "2012-2013", club: "Santos", matches: 26, goals: 14 },
+            { year: "2013-2014", club: "FC Barcelona", matches: 41, goals: 15 },
+            { year: "2014-2015", club: "FC Barcelona", matches: 51, goals: 39 },
+            { year: "2015-2016", club: "FC Barcelona", matches: 49, goals: 31 },
+            { year: "2016-2017", club: "FC Barcelona", matches: 45, goals: 20 },
+            { year: "2017-2018", club: "Paris Saint-Germain", matches: 30, goals: 28 },
+            { year: "2018-2019", club: "Paris Saint-Germain", matches: 28, goals: 23 },
+            { year: "2019-2020", club: "Paris Saint-Germain", matches: 27, goals: 19 },
+            { year: "2020-2021", club: "Paris Saint-Germain", matches: 30, goals: 17 },
+            { year: "2021-2022", club: "Paris Saint-Germain", matches: 28, goals: 13 },
+            { year: "2022-2023", club: "Paris Saint-Germain", matches: 29, goals: 18 },
+            { year: "2023-2024", club: "Al-Hilal", matches: 7, goals: 1 }
+        ]
+    },
+    {
+        id: 6,
+        name: "Zinedine Zidane",
+        career: [
+            { year: "1992-1993", club: "AS Cannes", matches: 33, goals: 5 },
+            { year: "1993-1994", club: "AS Cannes", matches: 37, goals: 6 },
+            { year: "1994-1995", club: "Bordeaux", matches: 28, goals: 6 },
+            { year: "1995-1996", club: "Bordeaux", matches: 33, goals: 6 },
+            { year: "1996-1997", club: "Juventus", matches: 38, goals: 5 },
+            { year: "1997-1998", club: "Juventus", matches: 32, goals: 7 },
+            { year: "1998-1999", club: "Juventus", matches: 25, goals: 2 },
+            { year: "1999-2000", club: "Juventus", matches: 32, goals: 4 },
+            { year: "2000-2001", club: "Juventus", matches: 33, goals: 6 },
+            { year: "2001-2002", club: "Real Madrid", matches: 31, goals: 7 },
+            { year: "2002-2003", club: "Real Madrid", matches: 33, goals: 9 },
+            { year: "2003-2004", club: "Real Madrid", matches: 33, goals: 6 },
+            { year: "2004-2005", club: "Real Madrid", matches: 29, goals: 6 },
+            { year: "2005-2006", club: "Real Madrid", matches: 29, goals: 9 }
+        ]
+    },
+    {
+        id: 7,
+        name: "Thierry Henry",
+        career: [
+            { year: "1994-1995", club: "AS Monaco", matches: 18, goals: 3 },
+            { year: "1995-1996", club: "AS Monaco", matches: 18, goals: 3 },
+            { year: "1996-1997", club: "AS Monaco", matches: 36, goals: 9 },
+            { year: "1997-1998", club: "AS Monaco", matches: 36, goals: 4 },
+            { year: "1998-1999", club: "AS Monaco", matches: 10, goals: 3 },
+            { year: "1998-1999", club: "Juventus", matches: 20, goals: 3 },
+            { year: "1999-2000", club: "Arsenal", matches: 47, goals: 26 },
+            { year: "2000-2001", club: "Arsenal", matches: 50, goals: 22 },
+            { year: "2001-2002", club: "Arsenal", matches: 49, goals: 32 },
+            { year: "2002-2003", club: "Arsenal", matches: 55, goals: 32 },
+            { year: "2003-2004", club: "Arsenal", matches: 51, goals: 39 },
+            { year: "2004-2005", club: "Arsenal", matches: 49, goals: 30 },
+            { year: "2005-2006", club: "Arsenal", matches: 48, goals: 33 },
+            { year: "2006-2007", club: "Arsenal", matches: 48, goals: 20 },
+            { year: "2007-2008", club: "FC Barcelona", matches: 42, goals: 19 },
+            { year: "2008-2009", club: "FC Barcelona", matches: 35, goals: 26 },
+            { year: "2009-2010", club: "FC Barcelona", matches: 21, goals: 4 },
+            { year: "2010-2011", club: "New York Red Bulls", matches: 25, goals: 14 },
+            { year: "2011-2012", club: "New York Red Bulls", matches: 33, goals: 15 },
+            { year: "2012-2013", club: "New York Red Bulls", matches: 25, goals: 10 },
+            { year: "2013-2014", club: "New York Red Bulls", matches: 23, goals: 10 }
+        ]
+    },
+    {
+        id: 8,
+        name: "Robert Lewandowski",
+        career: [
+            { year: "2006-2007", club: "Lech Poznań", matches: 1, goals: 0 },
+            { year: "2007-2008", club: "Lech Poznań", matches: 31, goals: 8 },
+            { year: "2008-2009", club: "Lech Poznań", matches: 30, goals: 15 },
+            { year: "2009-2010", club: "Lech Poznań", matches: 32, goals: 18 },
+            { year: "2010-2011", club: "Borussia Dortmund", matches: 42, goals: 9 },
+            { year: "2011-2012", club: "Borussia Dortmund", matches: 47, goals: 30 },
+            { year: "2012-2013", club: "Borussia Dortmund", matches: 49, goals: 36 },
+            { year: "2013-2014", club: "Borussia Dortmund", matches: 47, goals: 28 },
+            { year: "2014-2015", club: "Bayern Munich", matches: 49, goals: 25 },
+            { year: "2015-2016", club: "Bayern Munich", matches: 51, goals: 42 },
+            { year: "2016-2017", club: "Bayern Munich", matches: 47, goals: 43 },
+            { year: "2017-2018", club: "Bayern Munich", matches: 48, goals: 41 },
+            { year: "2018-2019", club: "Bayern Munich", matches: 47, goals: 40 },
+            { year: "2019-2020", club: "Bayern Munich", matches: 47, goals: 55 },
+            { year: "2020-2021", club: "Bayern Munich", matches: 48, goals: 48 },
+            { year: "2021-2022", club: "Bayern Munich", matches: 46, goals: 50 },
+            { year: "2022-2023", club: "FC Barcelona", matches: 49, goals: 33 },
+            { year: "2023-2024", club: "FC Barcelona", matches: 49, goals: 26 }
+        ]
+    },
+    {
+        id: 9,
+        name: "Erling Haaland",
+        career: [
+            { year: "2016-2017", club: "Molde FK", matches: 20, goals: 4 },
+            { year: "2017-2018", club: "Molde FK", matches: 25, goals: 12 },
+            { year: "2018-2019", club: "Molde FK", matches: 16, goals: 16 },
+            { year: "2018-2019", club: "Red Bull Salzburg", matches: 22, goals: 19 },
+            { year: "2019-2020", club: "Red Bull Salzburg", matches: 14, goals: 17 },
+            { year: "2019-2020", club: "Borussia Dortmund", matches: 18, goals: 16 },
+            { year: "2020-2021", club: "Borussia Dortmund", matches: 41, goals: 41 },
+            { year: "2021-2022", club: "Borussia Dortmund", matches: 29, goals: 29 },
+            { year: "2022-2023", club: "Manchester City", matches: 53, goals: 52 },
+            { year: "2023-2024", club: "Manchester City", matches: 45, goals: 38 }
+        ]
+    },
+    {
+        id: 10,
+        name: "Kevin De Bruyne",
+        career: [
+            { year: "2008-2009", club: "KRC Genk", matches: 3, goals: 0 },
+            { year: "2009-2010", club: "KRC Genk", matches: 32, goals: 2 },
+            { year: "2010-2011", club: "KRC Genk", matches: 38, goals: 5 },
+            { year: "2011-2012", club: "KRC Genk", matches: 28, goals: 7 },
+            { year: "2012-2013", club: "Chelsea", matches: 9, goals: 0 },
+            { year: "2012-2013", club: "Werder Bremen", matches: 33, goals: 10 },
+            { year: "2013-2014", club: "Chelsea", matches: 10, goals: 0 },
+            { year: "2014-2015", club: "VfL Wolfsburg", matches: 51, goals: 16 },
+            { year: "2015-2016", club: "VfL Wolfsburg", matches: 6, goals: 1 },
+            { year: "2015-2016", club: "Manchester City", matches: 40, goals: 16 },
+            { year: "2016-2017", club: "Manchester City", matches: 36, goals: 6 },
+            { year: "2017-2018", club: "Manchester City", matches: 52, goals: 12 },
+            { year: "2018-2019", club: "Manchester City", matches: 37, goals: 8 },
+            { year: "2019-2020", club: "Manchester City", matches: 48, goals: 16 },
+            { year: "2020-2021", club: "Manchester City", matches: 40, goals: 10 },
+            { year: "2021-2022", club: "Manchester City", matches: 45, goals: 19 },
+            { year: "2022-2023", club: "Manchester City", matches: 32, goals: 7 },
+            { year: "2023-2024", club: "Manchester City", matches: 26, goals: 6 }
+        ]
+    }
+];
